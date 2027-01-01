@@ -3,7 +3,22 @@
 A calm, cross-platform cat-placement puzzle made with Flutter. Every randomly
 generated puzzle has connected color regions and exactly one valid solution.
 
-## Run on Windows
+## Download and install (Windows)
+
+1. Download **CatRegionsSetup.exe** from the
+   [latest release](https://github.com/lstufgg-dotcom/meowdoku-no-ads-ver-vibe-codded-/releases/latest).
+2. Run it. The game is installed with a desktop shortcut. You do not need
+   Flutter or Visual Studio.
+
+The installer is not code-signed, so Windows may show "Windows protected your
+PC". If you trust this project, click **More info**, then **Run anyway**.
+
+### Publish a new installer
+
+Open the **Actions** tab, choose **Build installer**, and click
+**Run workflow**. GitHub builds the game and publishes a new release.
+
+## Build from source (Windows)
 
 ### Build the desktop app
 
@@ -66,4 +81,4 @@ Xcode.
 QUICK NOTE:
 This is 100% vibe codded, the logic behind it was created by me personally but the code was done by AI. I didn't check for bugs
 and I'm going to be completely honest I have no clue what file does what. I can assure you that the file is 100% safe and it
-should probably work.. IDK though. 
+should probably work.. IDK though.
