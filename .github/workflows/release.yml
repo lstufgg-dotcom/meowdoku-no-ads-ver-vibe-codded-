@@ -1,0 +1,46 @@
+name: Build installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.4
+
+      # Removes the generated files from your PC that are in the repository
+      - run: flutter clean
+      - run: flutter pub get
+      - run: flutter build windows --release
+
+      - name: Add Visual C++ runtime DLLs
+        shell: pwsh
+        run: |
+          foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
+            Copy-Item "$env:SystemRoot\System32\$dll" build\windows\x64\runner\Release\
+          }
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = Get-ChildItem "C:\Program Files*\Inno Setup *\ISCC.exe" | Select-Object -Last 1
+          & $iscc.FullName installer.iss
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.$env:GITHUB_RUN_NUMBER" Output\CatRegionsSetup.exe --target $env:GITHUB_SHA --title "Cat Regions 1.0.$env:GITHUB_RUN_NUMBER" --notes "Download CatRegionsSetup.exe and run it."
