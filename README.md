@@ -61,3 +61,9 @@ The test suite generates and checks 100 unique puzzles at each supported size.
 Windows desktop builds additionally require the Visual Studio C++ desktop
 workload; Android builds require the Android SDK; iOS builds require macOS and
 Xcode.
+
+
+QUICK NOTE:
+This is 100% vibe codded, the logic behind it was created by me personally but the code was done by AI. I didn't check for bugs
+and I'm going to be completely honest I have no clue what file does what. I can assure you that the file is 100% safe and it
+should probably work.. IDK though. 
